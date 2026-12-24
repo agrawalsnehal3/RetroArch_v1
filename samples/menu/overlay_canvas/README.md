@@ -1,0 +1,68 @@
+# Importing overlay artwork
+
+Open the overlay editor's layout canvas. Drop local images onto the canvas or
+paste a clipboard image at the pointer. Without a canvas pointer, paste uses
+the centre. The canvas fits large artwork inside the page and keeps its aspect
+ratio. Drag the selection to move it or use its resize handle.
+
+* A single drop on the selected control replaces its artwork and retains its
+  binding and input region. Paste always inserts a separate decoration.
+* Dropping several files adds a selection you can move together. Each image
+  remains independently editable.
+* Choose a binding in the editor to make a decoration interactive. The default
+  `nul` binding leaves the image decorative.
+
+## Adding a procedural LED
+
+Choose **Add LED** from the canvas menu. A green circle appears at the
+pointer or at the centre when opened from the toolbar or gamepad. Move and
+resize it like a button. It has no input binding. The editor assigns the
+first free LED number on this page, from 1 to 32.
+
+Select the indicator in **Overlay Parameters** to change its number, color
+or opacity. LED 1 follows core LED index 0. Save the preset and use the
+**overlay** LED driver to see activity from cores that report LED states.
+The editor shows the indicator even when it is off during gameplay.
+
+## Keyboard shortcuts
+
+Use Command on macOS and Ctrl elsewhere. Image tools apply to a single
+selection. Rotation and shape fitting also work on saved PNG artwork.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+V | Paste an image, a copied image file or copied controls |
+| Ctrl+R | Rotate imported pixels clockwise by a quarter turn |
+| Ctrl+B | Stretch an unbound import to the page and move it behind the controls |
+| Ctrl+T | Preview a procedural version of the selected image |
+| Ctrl+Z | Undo the last edit |
+| Ctrl+Y | Redo that edit |
+
+Select one imported image and choose **Convert to Procedural** below Copy
+in the canvas menu. Open it with a right-click, a long press or the toolbar
+ellipsis. Ctrl+T opens the same preview. Compare Original and Procedural
+side by side in landscape or top to bottom in portrait. Tap **Apply** to
+replace the image in one undoable edit, or **Cancel** to keep it. With a
+controller, use Left and Right to choose, OK to confirm, or Back to cancel.
+Right-click also cancels. Cancelling leaves undo and redo history intact.
+
+Conversion compares a 32 × 32 coverage grid with the built-in renderer.
+Supported silhouettes include circles, rings, squares, rounded rectangles,
+stars cut out of circles, archive boxes, back arrows, plus signs and
+information badges. Keyboard caps are checked separately for their face
+and rim colours. For other single-colour icons, the editor traces the
+silhouette on a grid up to 256 × 256, including holes and detached parts.
+Flat icons can use up to four distinct RGB colours, each with its own
+opacity. The editor checks the silhouette and each accent separately
+against the original before applying the conversion. Each accent
+replaces the underlying colour so translucent details stay translucent.
+When extra shades occur along antialiased edges, the editor checks that
+they blend nearby flat colours and splits their coverage between those
+colours. It leaves broad gradients, complex outlines and poor matches
+unchanged. Use Undo and Redo to compare the result on the canvas.
+Save writes referenced raster artwork as relative PNG
+files beside the preset. Procedural shapes are stored directly in the preset.
+
+Image tools require PNG support. File drops require a frontend with menu drop
+support. A drop accepts up to 32 files. Each image can contain up to 16 Mi
+pixels, with 32 Mi pixels available for distinct staged images in a session.
